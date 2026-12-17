@@ -56,7 +56,7 @@
 
     /* ===== 4. MEDIA SOSIAL ===== */
     .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; width: 100%; max-width: 240px; margin: 0 auto; }
-    .socials a { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.2rem; border-radius: 50%; transition: transform .2s; }
+    .socials a { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; border-radius: 50%; transition: transform .2s; }
     .socials a:hover { transform: translateY(-3px); }
 
     /* ===== 5. TOMBOL LINK ===== */
@@ -153,7 +153,7 @@
 
     /* ===== 4. MEDIA SOSIAL ===== */
     .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; width: 100%; max-width: 240px; margin: 0 auto; }
-    .socials a { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.2rem; border-radius: 50%; transition: transform .2s; }
+    .socials a { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; border-radius: 50%; transition: transform .2s; }
     .socials a:hover { transform: translateY(-3px); }
 
     /* ===== 5. TOMBOL LINK ===== */
@@ -211,11 +211,316 @@
     .panel button.primary { background: var(--accent); color: var(--on-accent, #fff); border-color: transparent; }
     .panel button:disabled { opacity: .6; }
     .panel .msg { font-size: .85rem; color: var(--muted); }
+    .visitors { display: flex; align-items: center; justify-content: center; gap: 10px; align-self: center; padding: 10px 18px; font-size: .9rem; }
+    .visitors i { color: var(--accent); }
+    /* ===== 10. LAMPU & TALI (mati = gelap, menyala = terang) ===== */
+    .page { padding-top: 10px; }
+    .lamp { position: relative; align-self: center; width: 60px; height: 56px; }
+    .lamp svg, .cord svg { display: block; overflow: visible; }
+    .lamp .wire, .cord .chain { stroke: #8a86a3; stroke-width: 2; }
+    .cord .chain { fill: none; stroke-linecap: round; }
+    .lamp .cap { fill: #55526b; }
+    .lamp .shade { fill: #35324a; stroke: #6b6787; stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+    .lamp .bulb { fill: #55526b; transition: fill .4s, filter .4s; }
+    .light-cone { position: absolute; top: 48px; left: 50%; width: 260px; height: 300px; transform: translateX(-50%); pointer-events: none; z-index: -1; opacity: 0; transition: opacity .5s;
+      background: linear-gradient(rgba(255,190,80,.6), rgba(255,190,80,0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+    .cord { position: fixed; top: 0; left: clamp(44px, 18.7vw, 235px); width: 44px; height: 150px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; z-index: 5; -webkit-tap-highlight-color: transparent; }
+    .cord .knob { fill: #d4a857; filter: drop-shadow(0 0 7px rgba(255,190,80,.28)); }
+    body { overflow-x: clip; transition: background-color .5s, color .5s; }
+    :root[data-theme="light"] { --base: #fbf2e2; --ink: #2a1f14; --muted: #6f5f4c; --line: rgba(120,80,20,.16); }
+    :root[data-theme="light"] .light-cone { opacity: 1; }
+    :root[data-theme="light"] .lamp .shade { fill: #ffcf85; stroke: #e0a24a; }
+    :root[data-theme="light"] .lamp .bulb { fill: #fff4c2; filter: drop-shadow(0 0 10px #ffb733); }
+    :root[data-theme="light"] .lamp .wire, :root[data-theme="light"] .cord .chain { stroke: #6f5f4c; }
+    /* ===== 11. PIPO, NPC INTERAKTIF ===== */
+    .guide { position: fixed; top: 0; right: 12px; bottom: auto; display: flex; align-items: flex-start; gap: 2px; z-index: 6; pointer-events: none; }
+    .bubble { width: min(224px, calc(100vw - 92px)); padding: 0 0 8px; line-height: 1.42; background: transparent; border: 0; color: var(--ink); font-size: .76rem; font-weight: 700; box-shadow: none; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 -1px 3px rgba(255,255,255,.3); }
+    .bubble p { overflow-wrap: anywhere; }
+    .pipo-trigger { flex: none; width: 76px; height: 94px; display: grid; place-items: end center; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .pipo-trigger:hover .buddy { filter: drop-shadow(0 3px 8px rgba(255,130,20,.38)); }
+    .pipo-trigger { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .guide.dragging .pipo-trigger { cursor: grabbing; }
+    .pipo-trigger:focus-visible { outline: 3px solid #ff9c22; outline-offset: 2px; border-radius: 18px; }
+    .buddy { display: block; width: 76px; height: 92px; overflow: visible; transform-origin: 50% 100%; animation: pipo-idle 2.5s ease-in-out infinite; }
+    .buddy .eye-open { transform-box: fill-box; transform-origin: center; animation: pipo-blink 5.4s infinite; }
+    .buddy .happy-eyes, .buddy .mouth-open { opacity: 0; }
+    .buddy .mouth-smile { opacity: 1; }
+    .pipo-trigger.happy .buddy .eye-open { opacity: 0; animation: none; }
+    .pipo-trigger.happy .buddy .happy-eyes { opacity: 1; }
+    .pipo-trigger.happy .buddy .mouth-smile { opacity: 0; }
+    .pipo-trigger.happy .buddy .mouth-open { opacity: 1; }
+    .guide.talking .buddy .mouth-open { animation: pipo-talk 0.24s steps(1,end) infinite; }
+    .guide.talking .buddy .mouth-smile { animation: pipo-smile-talk 0.24s steps(1,end) infinite; }
+    .pipo-trigger.jump .buddy { animation: pipo-jump .76s cubic-bezier(.28,.84,.34,1) both; }
+    .pipo-trigger.jump .shadow { animation: pipo-shadow .76s ease-out both; }
+    @keyframes pipo-idle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-1deg); } }
+    @keyframes pipo-jump { 0% { transform: translateY(0) rotate(0) scale(1); } 28% { transform: translateY(-38px) rotate(-8deg) scale(.96,1.04); } 55% { transform: translateY(-43px) rotate(7deg) scale(1.04,.97); } 78% { transform: translateY(-12px) rotate(-3deg); } 100% { transform: translateY(0) rotate(0) scale(1); } }
+    @keyframes pipo-shadow { 0%,100% { opacity: .3; transform: scaleX(1); } 35%,65% { opacity: .12; transform: scaleX(.62); } }
+    @keyframes pipo-blink { 0%, 91%, 96%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }
+    @keyframes pipo-talk { 0%, 50% { opacity: 1; } 50.1%, 100% { opacity: 0; } }
+    @keyframes pipo-smile-talk { 0%, 50% { opacity: 0; } 50.1%, 100% { opacity: 1; } }
+    @media (max-width: 520px) { .guide { right: 8px; gap: 1px; } .pipo-trigger { width: 62px; height: 78px; } .buddy { width: 62px; height: 76px; } .bubble { width: min(220px, calc(100vw - 74px)); font-size: .72rem; } }
+    body.has-pipo .page { padding-top: 10px; }
+    body.has-pipo { padding-bottom: 0; }
+    @media (prefers-reduced-motion: reduce) { .buddy, .buddy .eye-open { animation: none !important; } }
+
+    /* ===== HALAMAN TETAP, TANPA SCROLL; NPC YANG MENYESUAIKAN ===== */
+    html { width: 100%; height: 100%; overflow: hidden !important; overscroll-behavior: none; }
+    body { width: 100%; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden !important; overscroll-behavior: none; }
+    /* Jangan ubah grid, ukuran profil, atau lebar konten halaman. */
+    body.has-pipo .page { padding-top: 10px; }
+    .guide { gap: 0; }
+    .bubble { width: auto; max-width: min(220px, calc(100vw - 92px)); flex: 0 1 auto; padding: 0; margin-right: -2px; text-align: right; }
+    .bubble p { margin: 0; }
+    .bubble { visibility: hidden; opacity: 0; transition: opacity .18s ease, visibility .18s ease; }
+    .guide.has-message .bubble { visibility: visible; opacity: 1; }
+    @media (max-width: 520px) {
+      .guide { right: 8px; gap: 0; }
+      .bubble { max-width: min(220px, calc(100vw - 74px)); font-size: .72rem; line-height: 1.3; }
+      .pipo-trigger { width: 62px; height: 78px; }
+      .buddy { width: 62px; height: 76px; }
+    }
+    @media (max-width: 380px) {
+      .pipo-trigger { width: 52px; height: 66px; }
+      .buddy { width: 50px; height: 64px; }
+      .bubble { max-width: calc(100vw - 62px); font-size: .68rem; }
+    }
+    @media (max-height: 680px) {
+      .guide { transform: scale(.82); transform-origin: top right; }
+    }
+    @media (max-height: 500px) {
+      .guide { transform: scale(.68); transform-origin: top right; }
+    }
+    /* NPC berjalan kecil-kecilan, kaki bergantian melangkah. */
+    .buddy .leg { transform-box: fill-box; transform-origin: 50% 8%; }
+    .guide.walking .buddy { animation: pipo-walk-bob .32s ease-in-out infinite alternate; }
+    .guide.walking .leg-left { animation: pipo-step-left .3s ease-in-out infinite alternate; }
+    .guide.walking .leg-right { animation: pipo-step-right .3s ease-in-out infinite alternate; }
+    .guide.owner-mode .buddy { filter: drop-shadow(0 0 7px rgba(255,190,75,.72)); }
+    @keyframes pipo-walk-bob { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-2px) rotate(1deg); } }
+    @keyframes pipo-step-left { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+    @keyframes pipo-step-right { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+    @media (prefers-reduced-motion: reduce) { .guide.walking .buddy, .guide.walking .leg { animation: none !important; } }
+    /* Gelembung percakapan yang jelas, normal wrapping, dan dekat dengan NPC. */
+    .guide { gap: 7px; width: max-content; max-width: calc(100vw - 16px); }
+    .bubble {
+      position: relative;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      width: min(210px, calc(100vw - 84px));
+      max-width: min(210px, calc(100vw - 84px));
+      min-width: 0;
+      padding: 9px 12px;
+      margin: 3px 0 0;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 15px;
+      background: rgba(22,19,42,.94);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(0,0,0,.28);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: .76rem;
+      font-weight: 600;
+      line-height: 1.38;
+      text-align: left;
+      text-shadow: none;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    .bubble p { margin: 0; overflow-wrap: break-word; word-break: normal; }
+    .bubble { pointer-events: auto; }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 15px;
+      width: 12px;
+      height: 12px;
+      background: rgba(22,19,42,.94);
+      border-top: 1px solid rgba(255,255,255,.22);
+      border-right: 1px solid rgba(255,255,255,.22);
+      transform: rotate(45deg);
+    }
+    @media (max-width: 520px) {
+      .guide { gap: 6px; max-width: calc(100vw - 12px); }
+      .bubble { width: min(205px, calc(100vw - 78px)); max-width: min(205px, calc(100vw - 78px)); padding: 8px 10px; font-size: .72rem; line-height: 1.34; }
+    }
+    @media (max-width: 380px) {
+      .guide { gap: 5px; max-width: calc(100vw - 10px); }
+      .bubble { width: min(190px, calc(100vw - 68px)); max-width: min(190px, calc(100vw - 68px)); font-size: .69rem; }
+    }
+
+    /* Perkecil karakter saja; ukuran konten halaman dan gelembung tetap terjaga. */
+    .guide { gap: 4px; }
+    .pipo-trigger { width: 56px; height: 70px; }
+    .buddy { width: 54px; height: 66px; }
+    @keyframes pipo-jump {
+      0% { transform: translateY(0) rotate(0) scale(1); }
+      28% { transform: translateY(-25px) rotate(-8deg) scale(.96,1.04); }
+      55% { transform: translateY(-29px) rotate(7deg) scale(1.04,.97); }
+      78% { transform: translateY(-8px) rotate(-3deg); }
+      100% { transform: translateY(0) rotate(0) scale(1); }
+    }
+    @media (max-width: 520px) {
+      .guide { gap: 4px; }
+      .pipo-trigger { width: 44px; height: 56px; }
+      .buddy { width: 42px; height: 54px; }
+      .bubble::after { top: 12px; }
+    }
+    @media (max-width: 380px) {
+      .pipo-trigger { width: 38px; height: 48px; }
+      .buddy { width: 36px; height: 46px; }
+      .guide { gap: 3px; }
+      .bubble::after { top: 10px; }
+    }
+
+    /* Gerbang nama pengunjung: modal wajib, latar diburamkan sampai nama diisi. */
+    #visitorGate {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      border: 0;
+      background: transparent;
+      color: #fff;
+      overflow: auto;
+    }
+    #visitorGate::backdrop {
+      background: rgba(7,6,18,.52);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .gate-stage { min-height: 100%; display: grid; place-items: center; }
+    .gate-card {
+      width: min(100%, 380px);
+      padding: clamp(22px, 6vw, 32px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 24px;
+      background: linear-gradient(150deg, rgba(39,33,67,.98), rgba(18,16,33,.98));
+      box-shadow: 0 24px 80px rgba(0,0,0,.5);
+      text-align: center;
+    }
+    .gate-buddy { height: 102px; display: grid; place-items: center; margin: -6px auto 8px; }
+    .gate-buddy .buddy { width: 78px; height: 96px; filter: drop-shadow(0 6px 10px rgba(255,130,20,.28)); }
+    .gate-card h2 { margin: 0 0 7px; font-size: clamp(1.35rem, 5vw, 1.7rem); line-height: 1.2; }
+    .gate-card p { margin: 0 auto 18px; max-width: 30ch; color: rgba(255,255,255,.78); font-size: .95rem; }
+    .gate-form { display: grid; gap: 11px; text-align: left; }
+    .gate-form label { font-size: .85rem; font-weight: 700; }
+    .gate-form input {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 12px;
+      background: rgba(255,255,255,.09);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+    }
+    .gate-form input::placeholder { color: rgba(255,255,255,.55); }
+    .gate-form input:focus-visible { outline: 3px solid #ffbd58; outline-offset: 2px; }
+    .gate-form button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffad31, #f47708);
+      color: #281405;
+      font: inherit;
+      font-weight: 800;
+    }
+    .gate-error { min-height: 1.2em; margin: -4px 0 0 !important; color: #ffd0bd !important; font-size: .82rem !important; text-align: left; }
+    .gate-error:empty { display: none; }
+    @media (max-height: 560px) {
+      #visitorGate { padding-top: 10px; padding-bottom: 10px; }
+      .gate-card { padding: 16px 22px; }
+      .gate-buddy { height: 70px; margin: -4px auto 5px; }
+      .gate-buddy .buddy { width: 58px; height: 70px; }
+      .gate-card p { margin-bottom: 10px; }
+    }
   </style>
 </head>
 <body>
   <div id="bg"></div>
-  <button id="themeBtn" class="theme-btn glass" type="button" aria-label="Ganti tema terang atau gelap"></button>
+  <button id="themeBtn" class="cord" type="button" aria-label="Tarik tali untuk menyalakan atau mematikan lampu">
+    <svg viewBox="0 0 44 150" width="44" height="150" aria-hidden="true">
+      <g class="pull">
+        <path class="chain" d="M22,-6 Q22,60 22,118"/>
+        <circle class="knob" cx="22" cy="126" r="8"/>
+      </g>
+    </svg>
+  </button>
+
+  <div id="lamp" class="lamp" aria-hidden="true">
+    <svg viewBox="0 0 60 56" width="60" height="56">
+      <line class="wire" x1="30" y1="-10" x2="30" y2="14"/>
+      <rect class="cap" x="24" y="12" width="12" height="8" rx="2"/>
+      <ellipse class="bulb" cx="30" cy="45" rx="8" ry="7"/>
+      <path class="shade" d="M20 18 H40 L54 44 Q30 50 6 44 Z"/>
+    </svg>
+    <div class="light-cone"></div>
+  </div>
+
+  <aside id="guide" class="guide" aria-label="Maskot interaktif">
+    <div class="bubble"><p id="guideText" aria-live="polite"></p></div>
+    <button id="pipoButton" class="pipo-trigger" type="button" aria-label="Ketuk maskot untuk melihat ekspresinya" title="Ketuk untuk melihat ekspresi">
+      <svg class="buddy" viewBox="0 0 124 148" role="img" aria-label="Maskot oranye">
+        <defs>
+          <linearGradient id="pipo-fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffad31"/><stop offset=".48" stop-color="#f47708"/><stop offset="1" stop-color="#df5100"/></linearGradient>
+          <linearGradient id="pipo-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#e6e1d7"/></linearGradient>
+        </defs>
+        <ellipse class="shadow" cx="62" cy="141" rx="31" ry="5" fill="#000" opacity=".3"/>
+        <!-- kaki dan tangan mungil -->
+        <g class="leg leg-left"><path d="M43 111h17v18q-1 8-10 8t-10-8z" fill="url(#pipo-fur)"/><ellipse cx="48" cy="135" rx="12" ry="7" fill="#f47a0a"/></g>
+        <g class="leg leg-right"><path d="M65 111h17v18q-1 8-10 8t-10-8z" fill="url(#pipo-fur)"/><ellipse cx="76" cy="135" rx="12" ry="7" fill="#f47a0a"/></g>
+        <path d="M35 69q-18 4-21 23-1 10 7 12 8 1 12-9l8-13zm54 0q18 4 21 23 1 10-7 12-8 1-12-9l-8-13z" fill="url(#pipo-fur)" stroke="#d85400" stroke-width="1.5"/>
+        <path d="M20 91q4 5 12 4" fill="none" stroke="#fff1d9" stroke-width="3" stroke-linecap="round"/><path d="M92 95q8 1 12-4" fill="none" stroke="#fff1d9" stroke-width="3" stroke-linecap="round"/>
+        <!-- badan plush -->
+        <rect x="29" y="35" width="66" height="84" rx="23" fill="url(#pipo-fur)" stroke="#d95b00" stroke-width="1.5"/>
+        <path d="M37 59q3-15 12-17" fill="none" stroke="#ffc05c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <!-- jambul -->
+        <path d="M51 37q-8-14 1-22 8 6 8 19 1-17 12-21 6 10-2 24 9-14 18-11 1 12-12 20z" fill="url(#pipo-fur)" stroke="#df6100" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M54 27q-3-6-1-10m14 12q2-8 7-11m4 15q4-7 9-8" fill="none" stroke="#ffbf55" stroke-width="2" stroke-linecap="round"/>
+        <!-- ikat kepala putih khas maskot -->
+        <path d="M30 40q32-7 64 0v13q-32-7-64 0z" fill="url(#pipo-band)"/>
+        <path d="M31 46q31-6 62 0" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+        <path d="M31 53q31-6 62 0" fill="none" stroke="#d8d0c4" stroke-width="1.5"/>
+        <!-- mata, kedip, dan ekspresi senyum -->
+        <g class="eye-open" fill="#17110e">
+          <ellipse cx="48" cy="68" rx="8" ry="11"/><ellipse cx="76" cy="68" rx="8" ry="11"/>
+          <ellipse cx="50" cy="65" rx="2.4" ry="3.1" fill="#fff"/><ellipse cx="78" cy="65" rx="2.4" ry="3.1" fill="#fff"/>
+        </g>
+        <g class="happy-eyes" fill="none" stroke="#321509" stroke-width="3.2" stroke-linecap="round"><path d="M40 69q8-10 16 0"/><path d="M68 69q8-10 16 0"/></g>
+        <path d="M41 56q6-4 12-1m17 0q6-3 12 1" fill="none" stroke="#743000" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="38" cy="82" rx="6" ry="3.6" fill="#ff9a85" opacity=".8"/><ellipse cx="86" cy="82" rx="6" ry="3.6" fill="#ff9a85" opacity=".8"/>
+        <path class="mouth-smile" d="M52 81q10 13 20 0" fill="none" stroke="#3b160d" stroke-width="3.6" stroke-linecap="round"/>
+        <g class="mouth-open"><ellipse cx="62" cy="83" rx="8" ry="7" fill="#39140e"/><path d="M56 85q6-4 12 0-2 5-6 5t-6-5" fill="#ff7d87"/></g>
+        <text x="62" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing=".8" fill="#fff8e9">hi!</text>
+      </svg>
+    </button>
+  </aside>
+
+  <dialog id="visitorGate" aria-labelledby="visitorGateTitle" aria-describedby="visitorGateDescription">
+    <div class="gate-stage">
+      <section class="gate-card">
+        <div id="visitorGateBuddy" class="gate-buddy" aria-hidden="true"></div>
+        <h2 id="visitorGateTitle">Hai! Siapa namamu?</h2>
+        <p id="visitorGateDescription">Isi namamu dulu, nanti maskot ini akan menyapamu. Sapaan khusus bukan verifikasi identitas, karena nama bisa ditebak.</p>
+        <form id="visitorGateForm" class="gate-form">
+          <label for="visitorGateInput">Namamu
+            <input id="visitorGateInput" name="visitorName" type="text" maxlength="32" autocomplete="given-name" placeholder="Tulis namamu" required />
+          </label>
+          <p id="visitorGateError" class="gate-error" role="alert" aria-live="polite"></p>
+          <button type="submit">Masuk</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
 
   <button id="editBtn" class="edit-btn glass" type="button" aria-label="Edit halaman"><i class="fa-solid fa-pencil"></i></button>
 
@@ -420,7 +725,7 @@
     document.body.dataset.layout = ["classic", "card", "grid"].includes(a.layout) ? a.layout : "classic";
 
     $("themeBtn").hidden = bg.type === "color";
-    $("themeBtn").replaceChildren(icon(theme === "dark" ? "sun" : "moon"));
+    $("themeBtn").setAttribute("aria-pressed", theme === "light");
   }
 
   /* ===== BAGIAN-BAGIAN HALAMAN ===== */
@@ -457,7 +762,7 @@
     names.forEach((n) => {
       const url = safeUrl(socials[n]);
       if (!url) return;
-      const a = anchor(url, "glass");
+      const a = anchor(url);
       a.setAttribute("aria-label", n);
       a.append(icon(n, true));
       box.append(a);
@@ -538,35 +843,383 @@
     return box;
   }
 
+  /* ===== PENGHITUNG PENGUNJUNG (layanan gratis Abacus) =====
+     Satu HP/browser dihitung sekali per hari. Hanya menghitung di
+     website asli, bukan saat file dibuka sebagai pratinjau.          */
+  const visitorBox = el("div", "visitors glass");
+  const visitorCount = el("strong", "", "…");
+  visitorBox.hidden = true;
+  visitorBox.append(icon("eye"), el("span", "", "Pengunjung"), visitorCount);
+
+  async function countVisitor() {
+    if (location.hostname !== "btrzhanq-beep.github.io") return;
+    const key = "btrzhanq-beep/bio";
+    const today = new Date().toDateString();
+    let counted = false;
+    try { counted = localStorage.getItem("visitDay") === today; } catch {}
+    const call = (action) => fetch(`https://abacus.jasoncameron.dev/${action}/${key}`, { cache: "no-store" });
+    try {
+      let res = await call(counted ? "get" : "hit");
+      if (res.status === 404) res = await call("hit");
+      if (!res.ok) return;
+      const { value } = await res.json();
+      if (!Number.isFinite(value)) return;
+      visitorCount.textContent = value.toLocaleString("id-ID");
+      visitorBox.hidden = false;
+      try { localStorage.setItem("visitDay", today); } catch {}
+    } catch {} // layanan tidak bisa dihubungi: kotaknya tetap tersembunyi
+  }
+
+  const lampNode = document.getElementById("lamp");
+
   /* ===== FUNGSI UTAMA: menggambar seluruh halaman dari data ===== */
   function renderSite(data) {
     currentData = data || {};
     const { profile, appearance, links, banners, sections = {} } = currentData;
     applyAppearance(appearance);
 
-    $("colLeft").replaceChildren(...[renderProfile(profile), renderSocials(sections.socials)].filter(Boolean));
+    $("colLeft").replaceChildren(...[$("lamp") || lampNode, renderProfile(profile), renderSocials(sections.socials)].filter(Boolean));
     $("colRight").replaceChildren(...[
       renderAnnouncement(sections.announcement),
       renderLinks(links),
       renderPromo(sections.promo),
       ...renderBanners(banners),
       renderContact(sections.contact),
+      visitorBox,
       el("footer", "", "© " + new Date().getFullYear() + " " + (profile?.name || ""))
     ].filter(Boolean));
 
-    [...document.querySelectorAll(".col-left > *, .col-right > *")].forEach((node, i) => {
+    [...document.querySelectorAll(".col-left > :not(.lamp), .col-right > *")].forEach((node, i) => {
       node.classList.add("reveal");
       node.style.animationDelay = i * 70 + "ms";
     });
   }
 
-  $("themeBtn").addEventListener("click", () => {
+  /* Tali lampu: berayun lentur, tarik ke bawah untuk menyalakan / mematikan */
+  const cord = $("themeBtn");
+  const chain = cord.querySelector(".chain");
+  const knob = cord.querySelector(".knob");
+  const PULL_AT = 24;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let start = null, dragged = 0;
+  // end = ujung tali (bulatan), mid = lengkungan tengah, down = tarikan
+  const end = { p: 0, v: 0 }, mid = { p: 0, v: 0 }, down = { p: 0, v: 0 };
+
+  function spring(o, target, stiffness, damping, dt) {
+    o.v += ((target - o.p) * stiffness - o.v * damping) * dt;
+    o.p += o.v * dt;
+  }
+
+  let last = performance.now();
+  function swing(now) {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    const t = now / 1000;
+    if (!start) {
+      spring(end, calm ? 0 : Math.sin(t * 1.7) * 6, 40, 2.2, dt);
+      spring(down, 0, 220, 9, dt);
+    }
+    // tengah tali tertinggal sedikit dari ujungnya, jadi tampak lentur
+    spring(mid, end.p * 0.5 + (calm || start ? 0 : Math.sin(t * 1.7 - 1.4) * 5), 90, 5, dt);
+    const x = 22 + end.p, y = 118 + down.p;
+    chain.setAttribute("d", `M22,-6 Q${22 + mid.p},${(y - 6) / 2} ${x},${y}`);
+    knob.setAttribute("cx", x);
+    knob.setAttribute("cy", y + 8);
+    requestAnimationFrame(swing);
+  }
+  requestAnimationFrame(swing);
+
+  function toggleTheme() {
     visitorTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", visitorTheme); } catch {}
     applyAppearance(currentData.appearance);
+  }
+  cord.addEventListener("pointerdown", (e) => {
+    start = { x: e.clientX, y: e.clientY }; dragged = 0;
+    cord.setPointerCapture(e.pointerId);
   });
+  cord.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    dragged = Math.max(0, Math.min(40, e.clientY - start.y));
+    down.p = dragged; down.v = 0;
+    end.p = Math.max(-30, Math.min(30, e.clientX - start.x)); end.v = 0;
+  });
+  function release(e) {
+    if (!start) return;
+    start = null;
+    if (e.type !== "pointerup") return;
+    if (dragged >= PULL_AT) { toggleTheme(); end.v += 90; }
+    else if (dragged < 4) end.v += 110; // cuma diketuk: tali berayun
+  }
+  cord.addEventListener("pointerup", release);
+  cord.addEventListener("pointercancel", release);
+  cord.addEventListener("click", (e) => { if (e.detail === 0) toggleTheme(); }); // keyboard
 
   renderSite(SAMPLE_DATA);
+  countVisitor();
+
+  /* ===== PIPO NPC: berjalan, bicara sendiri, dan berekspresi saat disentuh ===== */
+  function startPipo() {
+    const visitorLines = [
+      "Senang menemani kamu di sini! ✨",
+      "Cek tautan dan info kontak kalau kamu mau.",
+      "Semoga harimu menyenangkan! 💛"
+    ];
+    const ownerLines = [
+      "Mode pemilik aktif! Mau cek halamanmu bareng? 🌟",
+      "Aku siap nemenin kamu meninjau halaman ini!",
+      "Semangat berkarya, kita bikin halaman ini makin keren! ✨"
+    ];
+    const box = $("guide"), button = $("pipoButton"), text = $("guideText");
+    const gate = $("visitorGate"), gateForm = $("visitorGateForm");
+    const gateInput = $("visitorGateInput"), gateError = $("visitorGateError");
+    const gateBuddy = $("visitorGateBuddy");
+    const mascotCopy = button.querySelector(".buddy").cloneNode(true);
+    mascotCopy.setAttribute("aria-hidden", "true");
+    mascotCopy.removeAttribute("role");
+    mascotCopy.removeAttribute("aria-label");
+    gateBuddy.appendChild(mascotCopy);
+    let visitorName = "", gateComplete = false, isOwner = false;
+    let index = -1, talkTimer = 0, jumpTimer = 0, messageTimer = 0, clearTextTimer = 0;
+    let autoSpeechTimer = 0, walkTimer = 0, walkFrame = 0, quietUntil = 0;
+    let walkBounds = null;
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+
+    function setGuidePosition(viewLeft, viewTop) {
+      box.style.right = "auto";
+      const rect = box.getBoundingClientRect();
+      const sx = box.offsetWidth ? rect.width / box.offsetWidth : 1;
+      const sy = box.offsetHeight ? rect.height / box.offsetHeight : 1;
+      box.style.left = `${viewLeft - (box.offsetWidth - rect.width)}px`;
+      box.style.top = `${viewTop / sy}px`;
+    }
+
+    function resetWalkBounds() {
+      const rect = box.getBoundingClientRect();
+      const rightmost = Math.max(0, innerWidth - rect.width);
+      const left = clamp(rect.left, 0, rightmost);
+      const top = clamp(rect.top, 0, Math.max(0, innerHeight - rect.height));
+      walkBounds = {
+        minX: Math.max(0, left - Math.min(52, innerWidth * .12)),
+        maxX: Math.min(rightmost, left + Math.min(18, innerWidth * .04)),
+        minY: Math.max(0, top - 5),
+        maxY: Math.min(Math.max(0, innerHeight - rect.height), top + 18)
+      };
+    }
+
+    function keepNpcAtRightEdge(screenRight) {
+      if (!box.style.left) return;
+      const rect = box.getBoundingClientRect();
+      const maxLeft = Math.max(0, innerWidth - rect.width);
+      const targetLeft = clamp(screenRight - rect.width, 0, maxLeft);
+      const scaleOffset = box.offsetWidth - rect.width;
+      box.style.left = `${targetLeft - scaleOffset}px`;
+    }
+
+    function hidePipoMessage() {
+      clearTimeout(messageTimer);
+      clearTimeout(clearTextTimer);
+      if (!box.classList.contains("has-message")) { text.textContent = ""; return; }
+      const oldRight = box.getBoundingClientRect().right;
+      box.classList.remove("has-message");
+      keepNpcAtRightEdge(oldRight);
+      clearTextTimer = setTimeout(() => { text.textContent = ""; }, 220);
+    }
+
+    function sayPipo(message, force = false) {
+      if ((!force && Date.now() < quietUntil) || drag) return false;
+      clearTimeout(talkTimer);
+      clearTimeout(messageTimer);
+      clearTimeout(clearTextTimer);
+      const oldRight = box.getBoundingClientRect().right;
+      text.textContent = message;
+      box.classList.add("has-message", "talking");
+      keepNpcAtRightEdge(oldRight);
+      button.classList.add("happy");
+      talkTimer = setTimeout(() => {
+        box.classList.remove("talking");
+        button.classList.remove("happy");
+      }, 2800);
+      messageTimer = setTimeout(hidePipoMessage, 3900);
+      return true;
+    }
+
+    gate.addEventListener("cancel", (event) => {
+      // Nama wajib diisi sebelum dialog boleh ditutup.
+      event.preventDefault();
+      gateError.textContent = "Masukkan namamu dulu untuk melanjutkan.";
+      gateInput.focus();
+    });
+
+    gateForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const entered = gateInput.value.trim().replace(/\s+/g, " ").slice(0, 32);
+      if (!entered) {
+        gateError.textContent = "Namanya belum diisi.";
+        gateInput.focus();
+        return;
+      }
+      const normalizedName = entered.normalize("NFKC").toLocaleLowerCase("id-ID");
+      if (normalizedName === "adi" || normalizedName === "eevnxx") {
+        gateInput.value = "";
+        gateError.textContent = "Nama itu tidak dapat digunakan. Silakan pilih nama lain.";
+        gateInput.focus();
+        return;
+      }
+      visitorName = entered;
+      isOwner = normalizedName === "armstonq";
+      gateComplete = true;
+      gateError.textContent = "";
+      // Nama hanya berada di variabel halaman ini, tidak dikirim atau disimpan.
+      gate.close();
+      document.body.classList.remove("name-gate-open");
+      box.classList.toggle("owner-mode", isOwner);
+      quietUntil = Date.now() + 4500;
+      if (isOwner) {
+        sayPipo(`Wah, ${visitorName}! Senang kamu kembali. Aku siap menemani pemilik halaman! 🌟`, true);
+        button.classList.add("jump");
+        clearTimeout(jumpTimer);
+        jumpTimer = setTimeout(() => button.classList.remove("jump"), 1350);
+      } else {
+        sayPipo(`Salam kenal, ${visitorName}! Senang kamu mampir. 😊`, true);
+      }
+      scheduleAutoSpeech(12500);
+    });
+    gateInput.addEventListener("input", () => { gateError.textContent = ""; });
+
+    function scheduleAutoSpeech(delay = 11500 + Math.random() * 4500) {
+      clearTimeout(autoSpeechTimer);
+      autoSpeechTimer = setTimeout(() => {
+        if (!gateComplete || Date.now() < quietUntil || drag) {
+          scheduleAutoSpeech(Math.max(1800, quietUntil - Date.now() + 500));
+          return;
+        }
+        const lines = isOwner ? ownerLines : visitorLines;
+        index = (index + 1) % lines.length;
+        const message = isOwner
+          ? lines[index]
+          : (index === 0 ? `Hai lagi, ${visitorName}! 👋` : lines[index]);
+        sayPipo(message);
+        scheduleAutoSpeech(11500 + Math.random() * 4500);
+      }, delay);
+    }
+
+    function stopWalking() {
+      clearTimeout(walkTimer);
+      if (walkFrame) cancelAnimationFrame(walkFrame);
+      walkFrame = 0;
+      box.classList.remove("walking");
+    }
+
+    function scheduleWalk(delay = 1200 + Math.random() * 1700) {
+      clearTimeout(walkTimer);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      walkTimer = setTimeout(() => {
+        if (drag) { scheduleWalk(1400); return; }
+        if (!walkBounds) resetWalkBounds();
+        const rect = box.getBoundingClientRect();
+        const from = { x: rect.left, y: rect.top };
+        const to = {
+          x: walkBounds.minX + Math.random() * Math.max(0, walkBounds.maxX - walkBounds.minX),
+          y: walkBounds.minY + Math.random() * Math.max(0, walkBounds.maxY - walkBounds.minY)
+        };
+        if (Math.abs(to.x - from.x) < 8 && Math.abs(to.y - from.y) < 5) {
+          to.x = to.x > (walkBounds.minX + walkBounds.maxX) / 2 ? walkBounds.minX : walkBounds.maxX;
+        }
+        const duration = 1100 + Math.random() * 900;
+        const began = performance.now();
+        box.classList.add("walking");
+        const step = (now) => {
+          if (drag) { stopWalking(); return; }
+          const t = Math.min(1, (now - began) / duration);
+          const eased = t * t * (3 - 2 * t);
+          const x = from.x + (to.x - from.x) * eased;
+          const y = from.y + (to.y - from.y) * eased;
+          setGuidePosition(x, y);
+          if (t < 1) walkFrame = requestAnimationFrame(step);
+          else {
+            walkFrame = 0;
+            box.classList.remove("walking");
+            scheduleWalk(1000 + Math.random() * 1800);
+          }
+        };
+        walkFrame = requestAnimationFrame(step);
+      }, delay);
+    }
+
+    let drag = null, suppressClick = false, suppressTimer = 0;
+    button.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      quietUntil = Date.now() + 6500;
+      hidePipoMessage();
+      stopWalking();
+      const rect = box.getBoundingClientRect();
+      const scaleY = box.offsetHeight ? rect.height / box.offsetHeight : 1;
+      drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
+        left: rect.left, top: rect.top, width: rect.width, height: rect.height,
+        cssOffsetX: box.offsetWidth - rect.width, scaleY, moved: false };
+      clearTimeout(suppressTimer);
+      suppressClick = false;
+      box.style.right = "auto";
+      box.style.left = `${rect.left - drag.cssOffsetX}px`;
+      box.style.top = `${rect.top / scaleY}px`;
+      try { button.setPointerCapture(event.pointerId); } catch {}
+    });
+    button.addEventListener("pointermove", (event) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(dx, dy) < 7) return;
+      drag.moved = true;
+      event.preventDefault();
+      box.classList.add("dragging");
+      const left = clamp(drag.left + dx, 0, innerWidth - drag.width);
+      const top = clamp(drag.top + dy, 0, innerHeight - drag.height);
+      setGuidePosition(left, top);
+    });
+    const endDrag = (event) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const moved = drag.moved;
+      drag = null;
+      box.classList.remove("dragging");
+      if (moved) {
+        resetWalkBounds();
+        suppressClick = true;
+        suppressTimer = setTimeout(() => { suppressClick = false; }, 500);
+      }
+      scheduleWalk(1500);
+    };
+    button.addEventListener("pointerup", endDrag);
+    button.addEventListener("pointercancel", endDrag);
+    button.addEventListener("click", (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+      clearTimeout(suppressTimer);
+    }, true);
+
+    button.addEventListener("click", () => {
+      // A tap is only an expression, never a spoken/text response.
+      quietUntil = Date.now() + 6500;
+      hidePipoMessage();
+      button.classList.remove("jump", "happy");
+      void button.offsetWidth;
+      button.classList.add("jump", "happy");
+      clearTimeout(jumpTimer);
+      jumpTimer = setTimeout(() => button.classList.remove("jump", "happy"), 1350);
+      scheduleWalk(1800);
+    });
+
+    resetWalkBounds();
+    scheduleWalk(1700);
+    document.body.classList.add("name-gate-open");
+    if (typeof gate.showModal === "function") gate.showModal();
+    else gate.setAttribute("open", "");
+    requestAnimationFrame(() => gateInput.focus({ preventScroll: true }));
+    window.addEventListener("resize", () => { resetWalkBounds(); });
+  }
+  document.body.classList.add("has-pipo");
+  startPipo();
 
   /* ===== LOGIN & EDIT =====
      Password = token GitHub. GitHub yang memeriksanya, dan token tidak
