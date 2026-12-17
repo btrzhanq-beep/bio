@@ -211,6 +211,14 @@
     .panel button.primary { background: var(--accent); color: var(--on-accent, #fff); border-color: transparent; }
     .panel button:disabled { opacity: .6; }
     .panel .msg { font-size: .85rem; color: var(--muted); }
+    .edit-visitor-count { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .edit-visitor-count h3 { margin: 0 0 10px; font-size: 1rem; }
+    .archive-controls { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 8px; margin: 9px 0; }
+    .archive-controls button { width: 42px; min-height: 40px; margin: 0; padding: 6px; font-size: 1.1rem; }
+    .archive-controls button:disabled { opacity: .45; }
+    .archive-controls strong { text-align: center; font-size: .9rem; }
+    .archive-total { margin: 8px 0 !important; font-size: .86rem; font-weight: 700; }
+    .archive-note { margin: 6px 0 12px !important; color: var(--muted); font-size: .75rem !important; line-height: 1.45; }
     .visitors { display: flex; align-items: center; justify-content: center; gap: 10px; align-self: center; padding: 10px 18px; font-size: .9rem; }
     .visitors i { color: var(--accent); }
     /* ===== 10. LAMPU & TALI (mati = gelap, menyala = terang) ===== */
@@ -555,6 +563,17 @@
       <button type="submit" class="primary">Simpan</button>
       <button type="button" data-close>Keluar</button>
     </form>
+    <section class="edit-visitor-count" aria-labelledby="editVisitorCountTitle">
+      <h3 id="editVisitorCountTitle">Archives · riwayat pengunjung</h3>
+      <div class="archive-controls" aria-label="Pilih bulan arsip">
+        <button id="visitorArchivePrev" type="button" aria-label="Bulan sebelumnya">‹</button>
+        <strong id="visitorArchiveMonth" aria-live="polite"></strong>
+        <button id="visitorArchiveNext" type="button" aria-label="Bulan berikutnya">›</button>
+      </div>
+      <p id="visitorArchiveTotal" class="archive-total" role="status"></p>
+      <p class="archive-note">Sumber penghitung saat ini hanya menyediakan total sepanjang waktu, bukan angka per bulan. Karena itu, arsip bulanan belum tersedia dan tidak ditaksir.</p>
+      <div id="visitorCountMount"></div>
+    </section>
   </dialog>
 
   <main class="page">
@@ -849,10 +868,45 @@
   const visitorBox = el("div", "visitors glass");
   const visitorCount = el("strong", "", "…");
   visitorBox.hidden = true;
-  visitorBox.append(icon("eye"), el("span", "", "Pengunjung"), visitorCount);
+  visitorBox.append(icon("eye"), el("span", "", "Total sepanjang waktu"), visitorCount);
+  // Angka total hanya ditempatkan di panel edit, bukan pada halaman publik.
+  $("visitorCountMount").append(visitorBox);
 
-  async function countVisitor() {
-    if (location.hostname !== "btrzhanq-beep.github.io") return;
+  let archiveMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  const archiveMonthLabel = $("visitorArchiveMonth");
+  const archiveTotalLabel = $("visitorArchiveTotal");
+  const archivePrevButton = $("visitorArchivePrev");
+  const archiveNextButton = $("visitorArchiveNext");
+  const archiveMonthFormatter = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" });
+
+  function renderVisitorArchiveMonth() {
+    const monthStart = new Date(archiveMonth.getFullYear(), archiveMonth.getMonth(), 1);
+    const currentMonthStart = new Date();
+    currentMonthStart.setDate(1);
+    currentMonthStart.setHours(0, 0, 0, 0);
+    archiveMonthLabel.textContent = archiveMonthFormatter.format(monthStart);
+    archiveNextButton.disabled = monthStart.getTime() >= new Date(currentMonthStart.getFullYear(), currentMonthStart.getMonth() + 1, 1).getTime();
+    archiveTotalLabel.textContent = monthStart.getTime() > currentMonthStart.getTime()
+      ? "Bulan ini belum dimulai."
+      : "Total bulanan belum tersedia.";
+  }
+
+  archivePrevButton.addEventListener("click", () => {
+    archiveMonth = new Date(archiveMonth.getFullYear(), archiveMonth.getMonth() - 1, 1);
+    renderVisitorArchiveMonth();
+  });
+  archiveNextButton.addEventListener("click", () => {
+    const next = new Date(archiveMonth.getFullYear(), archiveMonth.getMonth() + 1, 1);
+    const now = new Date();
+    const followingMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    if (next.getTime() <= followingMonth.getTime()) archiveMonth = next;
+    renderVisitorArchiveMonth();
+  });
+  renderVisitorArchiveMonth();
+
+  async function countVisitor(skipCount = false) {
+    // Owner-mode keyword prevents the owner's own session from incrementing the counter.
+    if (skipCount || location.hostname !== "btrzhanq-beep.github.io") return;
     const key = "btrzhanq-beep/bio";
     const today = new Date().toDateString();
     let counted = false;
@@ -885,7 +939,6 @@
       renderPromo(sections.promo),
       ...renderBanners(banners),
       renderContact(sections.contact),
-      visitorBox,
       el("footer", "", "© " + new Date().getFullYear() + " " + (profile?.name || ""))
     ].filter(Boolean));
 
@@ -956,7 +1009,6 @@
   cord.addEventListener("click", (e) => { if (e.detail === 0) toggleTheme(); }); // keyboard
 
   renderSite(SAMPLE_DATA);
-  countVisitor();
 
   /* ===== PIPO NPC: berjalan, bicara sendiri, dan berekspresi saat disentuh ===== */
   function startPipo() {
@@ -1069,6 +1121,8 @@
       visitorName = entered;
       isOwner = normalizedName === "armstonq";
       gateComplete = true;
+      // Count only non-owner mode after the name gate; never increment owner-mode visits.
+      countVisitor(isOwner);
       gateError.textContent = "";
       // Nama hanya berada di variabel halaman ini, tidak dikirim atau disimpan.
       gate.close();
